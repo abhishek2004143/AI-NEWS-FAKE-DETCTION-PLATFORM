@@ -1,0 +1,8 @@
+from pymongo import MongoClient
+c = MongoClient('mongodb://localhost:27017/')
+db = c['AI_Fake_News_Detection_Platform']
+result = db['users'].update_one({'username': 'ram'}, {'$set': {'role': 'user'}})
+if result.modified_count > 0:
+    print("User ram is downgraded to user.")
+else:
+    print("User ram not found or already user.")
